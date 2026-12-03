@@ -1,0 +1,84 @@
+/* style.css — Emberfall Colony: dark wood, parchment and gold. The UI sits
+   outside the map: the stores across the top, the build menu at the side,
+   the colonist card and the event log along the bottom. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #171310; color: #f2e8d5; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 8px 16px; background: #241a12; border-bottom: 2px solid #6b4a22;
+}
+.brand { font-size: 20px; font-weight: 800; color: #f2c14e; letter-spacing: 0.5px; }
+.clock { font-size: 15px; color: #ffe9a8; }
+.stores { display: flex; gap: 14px; margin-left: auto; font-size: 15px; }
+.res b { color: #ffd94e; }
+
+#layout { display: flex; gap: 12px; padding: 8px 16px; align-items: flex-start; }
+#stage { position: relative; }
+#map {
+  display: block; width: 920px; height: 644px; max-width: calc(100vw - 340px);
+  background: #5da24a; border: 2px solid #6b4a22; border-radius: 6px;
+  cursor: crosshair;
+}
+#flash {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  background: rgba(20, 12, 6, 0.9); color: #ffb3a0; padding: 6px 12px;
+  border-radius: 6px; font-size: 14px; pointer-events: none;
+}
+#flash:empty { display: none; }
+
+#side {
+  width: 288px; flex: none; background: #241a12; border: 2px solid #6b4a22;
+  border-radius: 6px; padding: 10px 12px;
+}
+#side h2 { margin: 2px 0 8px; font-size: 16px; color: #f2c14e; }
+#build-menu { display: flex; flex-direction: column; gap: 6px; }
+.build-btn {
+  display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 8px;
+  text-align: left; background: #33261a; color: #f2e8d5;
+  border: 1px solid #6b4a22; border-radius: 6px; padding: 7px 9px; cursor: pointer;
+  font-size: 13px;
+}
+.build-btn:hover { background: #453322; }
+.build-btn.chosen { outline: 2px solid #ffd94e; background: #4a3419; }
+.build-btn.cannot { opacity: 0.45; }
+.build-key {
+  grid-row: span 2; display: flex; align-items: center; justify-content: center;
+  background: #6b4a22; border-radius: 4px; font-weight: 800; color: #ffd94e;
+}
+.build-name { font-weight: 700; }
+.build-cost { color: #ffd94e; font-size: 12px; }
+.build-desc { grid-column: 2 / 4; color: #cbb98f; font-size: 12px; line-height: 1.35; }
+.action {
+  width: 100%; margin-top: 8px; padding: 8px; background: #6b4a22; color: #ffe9a8;
+  border: 1px solid #8a6a35; border-radius: 6px; font-size: 13px; cursor: pointer;
+}
+.action:hover { background: #7d5a2a; }
+.speed-row { display: flex; gap: 6px; margin-top: 8px; }
+.speed-row .action { margin-top: 0; }
+.speed {
+  padding: 8px 10px; background: #33261a; color: #f2e8d5;
+  border: 1px solid #6b4a22; border-radius: 6px; cursor: pointer;
+}
+.speed.active { background: #6b4a22; color: #ffd94e; }
+.hint { font-size: 12px; color: #cbb98f; line-height: 1.45; }
+
+#bottombar {
+  display: flex; gap: 12px; padding: 0 16px 12px; align-items: stretch;
+}
+#info-card {
+  flex: 0 0 300px; background: #241a12; border: 2px solid #6b4a22;
+  border-radius: 6px; padding: 8px 12px;
+}
+#info-card h3 { margin: 0 0 4px; font-size: 15px; color: #f2c14e; }
+#info-card p { margin: 0; font-size: 13px; line-height: 1.45; color: #e8dcc2; }
+#event-log {
+  flex: 1; background: #1d1610; border: 1px solid #4a3419; border-radius: 6px;
+  padding: 8px 12px; font-size: 13px; line-height: 1.5; color: #d8c9a8;
+  overflow: hidden;
+}
+#objective {
+  flex: 0 0 260px; background: #2a2113; border: 1px solid #8a6a35; border-radius: 6px;
+  padding: 8px 12px; font-size: 13px; line-height: 1.45; color: #ffe9a8;
+}

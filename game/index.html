@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Colony — a colony sim</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">Emberfall Colony</div>
+  <div class="clock"><span id="day-label">Day 1 — Spring</span> · <span id="time-label">07:00</span></div>
+  <div class="stores">
+    <span class="res" title="Wood">🪵 <b id="res-wood">0</b></span>
+    <span class="res" title="Stone">🪨 <b id="res-stone">0</b></span>
+    <span class="res" title="Food">🌾 <b id="res-food">0</b></span>
+    <span class="res" title="Gold">🪙 <b id="res-gold">0</b></span>
+    <span class="res" title="Population">🧑 <b id="res-pop">0/0</b></span>
+    <span class="res" id="morale-label">Morale 72</span>
+  </div>
+</header>
+<main id="layout">
+  <section id="stage">
+    <canvas id="map" width="960" height="672"></canvas>
+    <div id="flash"></div>
+  </section>
+  <aside id="side">
+    <h2>Build</h2>
+    <div id="build-menu"></div>
+    <button id="recruit-btn" class="action">Recruit colonist — 10 gold + 5 food</button>
+    <div class="speed-row">
+      <button id="pause-btn" class="action">❚❚ Pause</button>
+      <button data-speed="1" class="speed active">1×</button>
+      <button data-speed="2" class="speed">2×</button>
+      <button data-speed="3" class="speed">3×</button>
+    </div>
+    <p class="hint">Click a building, then an open plot. Keys 1–6 pick, Space pauses, Esc cancels. Shift-click places several.</p>
+  </aside>
+</main>
+<footer id="bottombar">
+  <div id="info-card"><h3>Emberfall Colony</h3><p>Click a colonist to see who they are. Click a building in the menu, then a plot, to raise it.</p></div>
+  <div id="event-log"><div>The valley is quiet. Build something.</div></div>
+  <div id="objective">Reach 12 colonists to make Emberfall thrive.</div>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
